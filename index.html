@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prokopiukas - Biudžeto planuotojas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="logo">
+                        <span class="logo-icon">🐷</span>
+                        <h1>Prokopiukas</h1>
+                    </div>
+                    <p class="login-subtitle">Biudžeto planuotojas</p>
+                </div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Vartotojas</label>
+                        <input type="text" id="username" placeholder="Įveskite vardą" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Slaptažodis</label>
+                        <input type="password" id="password" placeholder="Įveskite slaptažodį" required>
+                    </div>
+                    <button type="submit" class="btn-login">Prisijungti</button>
+                    <p id="login-error" class="error-message"></p>
+                </form>
+            </div>
+            <div class="login-decoration">
+                <div class="floating-emoji e1">🏠</div>
+                <div class="floating-emoji e2">💳</div>
+                <div class="floating-emoji e3">📊</div>
+                <div class="floating-emoji e4">🎯</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <span class="logo-small">🐷</span>
+                <h1>Prokopiukas</h1>
+            </div>
+            <div class="header-right">
+                <div class="period-info">
+                    <span class="period-label">Periodas:</span>
+                    <span class="period-dates">2025-12-10 → 2026-01-10</span>
+                </div>
+                <button class="btn-report" id="btn-report">📊 Ataskaita</button>
+                <button class="btn-compare" id="btn-compare">👥 Palyginti</button>
+                <div class="data-buttons">
+                    <button class="btn-data" id="btn-export" title="Eksportuoti duomenis">💾</button>
+                    <button class="btn-data" id="btn-import" title="Importuoti duomenis">📂</button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </div>
+                <div class="user-info">
+                    <span class="user-avatar" id="user-avatar">E</span>
+                    <span class="user-name" id="user-name">Edvinas</span>
+                </div>
+                <button class="btn-logout" id="btn-logout">Atsijungti</button>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Summary Cards -->
+            <section class="summary-section">
+                <div class="summary-card total-budget">
+                    <div class="summary-icon">🎯</div>
+                    <div class="summary-content">
+                        <span class="summary-label">Mėnesio Biudžetas</span>
+                        <span class="summary-value" id="total-budget">3217 €</span>
+                    </div>
+                </div>
+                <div class="summary-card spent">
+                    <div class="summary-icon">💸</div>
+                    <div class="summary-content">
+                        <span class="summary-label">Išleista</span>
+                        <span class="summary-value" id="total-spent">0 €</span>
+                    </div>
+                </div>
+                <div class="summary-card remaining">
+                    <div class="summary-icon">💎</div>
+                    <div class="summary-content">
+                        <span class="summary-label">Likutis</span>
+                        <span class="summary-value" id="total-remaining">3217 €</span>
+                    </div>
+                </div>
+                <div class="summary-card days-left">
+                    <div class="summary-icon">📅</div>
+                    <div class="summary-content">
+                        <span class="summary-label">Liko dienų</span>
+                        <span class="summary-value" id="days-remaining">31</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Bar -->
+            <section class="progress-section">
+                <div class="progress-header">
+                    <span>Biudžeto naudojimas</span>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </section>
+
+            <!-- Categories Grid -->
+            <section class="categories-section">
+                <div class="categories-header">
+                    <h2 class="section-title">Kategorijos</h2>
+                    <div class="categories-controls">
+                        <div class="search-box">
+                            <input type="text" id="category-search" placeholder="🔍 Ieškoti kategorijos...">
+                        </div>
+                        <div class="sort-buttons">
+                            <button class="sort-btn active" data-sort="default">Numatyta</button>
+                            <button class="sort-btn" data-sort="spent-high">↓ Daugiausiai</button>
+                            <button class="sort-btn" data-sort="spent-low">↑ Mažiausiai</button>
+                            <button class="sort-btn" data-sort="remaining-low">⚠️ Mažas likutis</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Categories will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Recent Transactions -->
+            <section class="transactions-section">
+                <h2 class="section-title">Paskutinės išlaidos</h2>
+                <div class="transactions-list" id="transactions-list">
+                    <!-- Transactions will be populated by JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Report Modal -->
+    <div id="report-modal" class="modal">
+        <div class="modal-content report-modal-content">
+            <div class="modal-header">
+                <h2>📊 Pilna Ataskaita</h2>
+                <button class="modal-close" id="report-modal-close">&times;</button>
+            </div>
+            <div class="modal-body report-body">
+                <!-- Report Summary -->
+                <div class="report-summary">
+                    <div class="report-summary-item">
+                        <span class="report-summary-label">Periodas</span>
+                        <span class="report-summary-value">2025-12-10 → 2026-01-10</span>
+                    </div>
+                    <div class="report-summary-item">
+                        <span class="report-summary-label">Biudžetas</span>
+                        <span class="report-summary-value" id="report-budget">3217 €</span>
+                    </div>
+                    <div class="report-summary-item">
+                        <span class="report-summary-label">Išleista</span>
+                        <span class="report-summary-value report-spent" id="report-spent">0 €</span>
+                    </div>
+                    <div class="report-summary-item">
+                        <span class="report-summary-label">Likutis</span>
+                        <span class="report-summary-value report-remaining" id="report-remaining">3217 €</span>
+                    </div>
+                </div>
+
+                <!-- Filter buttons -->
+                <div class="report-filters">
+                    <button class="filter-btn active" data-filter="all">Visi</button>
+                    <button class="filter-btn" data-filter="edvinas">👤 Edvinas</button>
+                    <button class="filter-btn" data-filter="sandra">👤 Sandra</button>
+                </div>
+
+                <!-- Categories breakdown -->
+                <div class="report-categories" id="report-categories">
+                    <!-- Will be populated by JS -->
+                </div>
+
+                <!-- Full expenses table -->
+                <div class="report-table-container">
+                    <h3>Visos išlaidos</h3>
+                    <table class="report-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Kategorija</th>
+                                <th>Suma</th>
+                                <th>Kas</th>
+                                <th>Komentaras</th>
+                            </tr>
+                        </thead>
+                        <tbody id="report-table-body">
+                            <!-- Will be populated by JS -->
+                        </tbody>
+                    </table>
+                    <div class="no-expenses-report" id="no-expenses-report" style="display: none;">
+                        <span>📝</span>
+                        <p>Dar nėra išlaidų</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="expense-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-category-title">Pridėti išlaidą</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="category-budget-info">
+                    <span>Kategorijos likutis: </span>
+                    <span id="modal-category-remaining">0 €</span>
+                </div>
+                <form id="expense-form">
+                    <div class="input-group">
+                        <label for="expense-amount">Suma (€)</label>
+                        <input type="number" id="expense-amount" step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="expense-comment">Komentaras</label>
+                        <textarea id="expense-comment" placeholder="Pvz.: Pirkiniai Lidl"></textarea>
+                    </div>
+                    <input type="hidden" id="expense-category">
+                    <button type="submit" class="btn-add-expense">Pridėti išlaidą</button>
+                </form>
+                
+                <!-- Category History -->
+                <div class="category-history">
+                    <h3>Šios kategorijos išlaidos</h3>
+                    <div class="category-transactions" id="category-transactions">
+                        <!-- Will be populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compare Modal -->
+    <div id="compare-modal" class="modal">
+        <div class="modal-content compare-modal-content">
+            <div class="modal-header">
+                <h2>👥 Išlaidų Palyginimas</h2>
+                <button class="modal-close" id="compare-modal-close">&times;</button>
+            </div>
+            <div class="modal-body compare-body">
+                <!-- Overall comparison -->
+                <div class="compare-summary">
+                    <div class="compare-user-card edvinas">
+                        <div class="compare-user-avatar">E</div>
+                        <div class="compare-user-name">Edvinas</div>
+                        <div class="compare-user-total" id="compare-edvinas-total">0 €</div>
+                        <div class="compare-user-count" id="compare-edvinas-count">0 išlaidų</div>
+                    </div>
+                    <div class="compare-vs">VS</div>
+                    <div class="compare-user-card sandra">
+                        <div class="compare-user-avatar">S</div>
+                        <div class="compare-user-name">Sandra</div>
+                        <div class="compare-user-total" id="compare-sandra-total">0 €</div>
+                        <div class="compare-user-count" id="compare-sandra-count">0 išlaidų</div>
+                    </div>
+                </div>
+
+                <!-- Visual bar comparison -->
+                <div class="compare-bar-section">
+                    <h3>Bendras palyginimas</h3>
+                    <div class="compare-bar-container">
+                        <div class="compare-bar">
+                            <div class="compare-bar-fill edvinas" id="compare-bar-edvinas"></div>
+                            <div class="compare-bar-fill sandra" id="compare-bar-sandra"></div>
+                        </div>
+                        <div class="compare-bar-labels">
+                            <span class="edvinas-label"><span class="dot edvinas"></span> Edvinas</span>
+                            <span class="sandra-label"><span class="dot sandra"></span> Sandra</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category breakdown -->
+                <div class="compare-categories-section">
+                    <h3>Palyginimas pagal kategorijas</h3>
+                    <div class="compare-categories-list" id="compare-categories-list">
+                        <!-- Will be populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✏️ Redaguoti išlaidą</h2>
+                <button class="modal-close" id="edit-modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="edit-expense-form">
+                    <div class="input-group">
+                        <label for="edit-expense-amount">Suma (€)</label>
+                        <input type="number" id="edit-expense-amount" step="0.01" min="0" placeholder="0.00" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="edit-expense-comment">Komentaras</label>
+                        <textarea id="edit-expense-comment" placeholder="Pvz.: Pirkiniai Lidl"></textarea>
+                    </div>
+                    <input type="hidden" id="edit-expense-id">
+                    <div class="edit-modal-buttons">
+                        <button type="button" class="btn-delete-expense" id="btn-delete-expense">🗑️ Ištrinti</button>
+                        <button type="submit" class="btn-save-expense">💾 Išsaugoti</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
