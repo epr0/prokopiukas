@@ -39,7 +39,7 @@ const CATEGORIES = [
     { id: 'padeklas', name: 'Padeklas', allowance: 40, icon: '🎁' },
     { id: 'plaukai_s', name: 'Plaukai S', allowance: 15, icon: '💇' },
     { id: 'higiena_e', name: 'Higiena E', allowance: 10, icon: '🧴' },
-    { id: 'kazinke_e', name: 'Kazinke E', allowance: 10, icon: '🎰' },
+    { id: 'kazinke_e', name: 'Kazinke E', allowance: 50, icon: '🎰' },
     { id: 'zara_s', name: 'Zara S', allowance: 100, icon: '👗' },
     { id: 'dovanos_e', name: 'Dovanos E', allowance: 100, icon: '🎁' },
     { id: 'dovanos_vaikam', name: 'Dovanos Vaikam', allowance: 60, icon: '🧸' },
